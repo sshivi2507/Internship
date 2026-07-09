@@ -1,0 +1,27 @@
+<ActionParams version="Composer 2.0">
+    <Parameter ParamName="DBSkipRecords" ParamValue="1"/>
+    <Parameter ParamName="DBStripLeadSpaces" ParamValue="true"/>
+    <Parameter ParamName="DBStripTrailSpaces" ParamValue="true"/>
+    <Parameter ParamName="DBStripQuotes" ParamValue="true"/>
+    <Parameter ParamName="PrintAction" ParamValue="Range"/>
+    <Parameter ParamName="PrintType" ParamValue="Sheets"/>
+    <Parameter ParamName="PrintRangeFrom" ParamValue="1"/>
+    <Parameter ParamName="PrintRangeTo" ParamValue="10"/>
+    <Parameter ParamName="PDFNonImposed" ParamValue="true"/>
+    <Parameter ParamName="CreateJobStage" ParamValue=""/>
+    <Parameter ParamName="PrintCopies" ParamValue="1"/>
+    <Parameter ParamName="CreateJobIndex" ParamValue="1"/>
+    <Parameter ParamName="CreateJobCount" ParamValue="1"/>
+    <Parameter ParamName="lastInstanceOfLastJob" ParamValue="true"/>
+    <Parameter ParamName="SplitsCommonUuid" ParamValue="1200179f-814f-4eda-aad1-84cf46898413"/>
+    <Parameter ParamName="PaperSize" ParamValue="From impp"/>
+    <Parameter ParamName="JobOutputFormat" ParamValue="pdf"/>
+    <Parameter ParamName="JobOutputType" ParamValue="fast"/>
+    <Parameter ParamName="UniqueJobID" ParamValue="141558381"/>
+    <Parameter ParamName="PDFPreset" ParamValue="[High Quality Print]"/>
+    <Parameter ParamName="cleanuptempdata" ParamValue="false"/>
+    <Parameter ParamName="usehpdassets" ParamValue="false"/>
+    <Parameter ParamName="OnMissingImages" ParamValue="Warn"/>
+    <Parameter ParamName="OnMissingFonts" ParamValue="Warn"/>
+    <Parameter ParamName="pdfvttype" ParamValue="plain"/>
+</ActionParams>
