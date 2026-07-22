@@ -9,20 +9,17 @@
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+    , m_ui(new Ui::MainWindow)
 {
-    ui->setupUi(this);
+    m_ui->setupUi(this);
 
-
-    ui->saveButton->setEnabled(false);
-
-
-    ui->statusLabel->setText("No XML Loaded");
+    m_ui->saveButton->setEnabled(false);
+    m_ui->statusLabel->setText("No XML Loaded");
 }
 
 MainWindow::~MainWindow()
 {
-    delete ui;
+    delete m_ui;
 }
 
 void MainWindow::on_readButton_clicked()
@@ -40,28 +37,29 @@ void MainWindow::on_readButton_clicked()
 
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
     {
-        QMessageBox::warning(this,
-                             "Error",
-                             "Unable to open XML file.");
+        QMessageBox::warning(
+            this,
+            "Error",
+            "Unable to open XML file.");
         return;
     }
 
     QTextStream in(&file);
-    xmlData = in.readAll();
+    m_xmlData = in.readAll();
     file.close();
 
-    ui->statusLabel->setText("XML Loaded Successfully");
-
-    ui->saveButton->setEnabled(true);
+    m_ui->statusLabel->setText("XML Loaded Successfully");
+    m_ui->saveButton->setEnabled(true);
 }
 
 void MainWindow::on_saveButton_clicked()
 {
-    if (xmlData.isEmpty())
+    if (m_xmlData.isEmpty())
     {
-        QMessageBox::warning(this,
-                             "Error",
-                             "No XML data loaded.");
+        QMessageBox::warning(
+            this,
+            "Error",
+            "No XML data loaded.");
         return;
     }
 
@@ -78,17 +76,19 @@ void MainWindow::on_saveButton_clicked()
 
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
     {
-        QMessageBox::warning(this,
-                             "Error",
-                             "Unable to save XML file.");
+        QMessageBox::warning(
+            this,
+            "Error",
+            "Unable to save XML file.");
         return;
     }
 
     QTextStream out(&file);
-    out << xmlData;
+    out << m_xmlData;
     file.close();
 
-    QMessageBox::information(this,
-                             "Success",
-                             "XML File Saved Successfully.");
+    QMessageBox::information(
+        this,
+        "Success",
+        "XML File Saved Successfully.");
 }

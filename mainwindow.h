@@ -2,7 +2,8 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include<QString>
+#include <QString>
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -22,7 +23,8 @@ private slots:
     void on_saveButton_clicked();
 
 private:
-    QString xmlData;
-    Ui::MainWindow *ui;
+    QString m_xmlData;
+    Ui::MainWindow *m_ui;
 };
-#endif // MAINWINDOW_H
+
+#endif 
