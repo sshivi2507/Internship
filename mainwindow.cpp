@@ -10,11 +10,19 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , m_ui(new Ui::MainWindow)
+    , m_timer(new QTimer(this))
+    , m_progress(0)
 {
     m_ui->setupUi(this);
 
     m_ui->saveButton->setEnabled(false);
     m_ui->statusLabel->setText("No XML Loaded");
+
+    m_ui->progressBar->setValue(0);
+    m_ui->progressBar->hide();
+
+    connect(m_timer, &QTimer::timeout,
+            this, &MainWindow::updateProgress);
 }
 
 MainWindow::~MainWindow()
@@ -63,32 +71,52 @@ void MainWindow::on_saveButton_clicked()
         return;
     }
 
-    QString fileName = QFileDialog::getSaveFileName(
+    m_saveFileName = QFileDialog::getSaveFileName(
         this,
         "Save XML File",
         "",
         "XML Files (*.xml)");
 
-    if (fileName.isEmpty())
+    if (m_saveFileName.isEmpty())
         return;
 
-    QFile file(fileName);
+    m_progress = 0;
+    m_ui->progressBar->setValue(0);
+    m_ui->progressBar->show();
 
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+    m_timer->start(50);
+}
+
+void MainWindow::updateProgress()
+{
+    m_progress += 5;
+    m_ui->progressBar->setValue(m_progress);
+
+    if (m_progress >= 100)
     {
-        QMessageBox::warning(
+        m_timer->stop();
+
+        QFile file(m_saveFileName);
+
+        if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+        {
+            QMessageBox::warning(
+                this,
+                "Error",
+                "Unable to save XML file.");
+            return;
+        }
+
+        QTextStream out(&file);
+        out << m_xmlData;
+        file.close();
+
+        QMessageBox::information(
             this,
-            "Error",
-            "Unable to save XML file.");
-        return;
+            "Success",
+            "XML File Saved Successfully.");
+
+        m_ui->progressBar->hide();
+        m_ui->progressBar->setValue(0);
     }
-
-    QTextStream out(&file);
-    out << m_xmlData;
-    file.close();
-
-    QMessageBox::information(
-        this,
-        "Success",
-        "XML File Saved Successfully.");
 }
